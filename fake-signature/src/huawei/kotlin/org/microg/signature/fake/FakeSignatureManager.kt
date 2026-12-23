@@ -11,7 +11,7 @@ import android.net.Uri
 import com.huawei.signature.diff.AppListDatabaseOpenHelper
 
 object FakeSignatureManager {
-    internal val hostPackages = setOf("com.google.android.gms", "com.android.vending")
+    internal val hostPackages = setOf("app.revanced.android.gms", "com.android.vending")
 
     internal fun getContentUri(hostPackage: String): Uri =
         Uri.parse("content://$hostPackage.signature.fake/applist")

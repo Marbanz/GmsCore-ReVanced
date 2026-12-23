@@ -105,7 +105,8 @@ internal class DefaultRecaptchaClientWorkflow(
         request: RecaptchaExecutionRequest,
         deadline: VerificationDeadline,
     ): InitializationState {
-        val isFirstParty = request.packageName == Constants.GMS_PACKAGE_NAME
+        val isFirstParty = request.packageName == Constants.GMS_PACKAGE_NAME ||
+                request.packageName == Constants.USER_MICROG_PACKAGE_NAME
         val baseRequest = InitializationRequest(
             siteKey = request.siteKey,
             packageName = request.packageName,

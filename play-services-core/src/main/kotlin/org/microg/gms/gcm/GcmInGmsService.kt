@@ -192,7 +192,7 @@ class GcmInGmsService : LifecycleService() {
                 .extraParam("X-subtype", GMS_GCM_REGISTER_SUBTYPE)
                 .extraParam("scope", GMS_GCM_REGISTER_SCOPE)
             val gcmDatabase = GcmDatabase(context)
-            ensureAppRegistrationAllowed(context, gcmDatabase, request.app)
+            ensureAppRegistrationAllowed(context, gcmDatabase, request.app, context.packageName)
             completeRegisterRequest(context, gcmDatabase, request).getString(GcmConstants.EXTRA_REGISTRATION_ID)
         }
         Log.d(TAG, "GCM IN GMS regId: $regId")

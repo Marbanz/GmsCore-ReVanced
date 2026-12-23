@@ -52,13 +52,19 @@ private suspend fun ensureCheckinIsUpToDate(context: Context) {
     }
 }
 
-suspend fun ensureAppRegistrationAllowed(context: Context, database: GcmDatabase, packageName: String) {
+suspend fun ensureAppRegistrationAllowed(
+    context: Context,
+    database: GcmDatabase,
+    packageName: String,
+    displayPackageName: String = packageName,
+) {
     if (!GcmPrefs.get(context).isEnabled) throw RuntimeException("GCM disabled")
     val app = database.getApp(packageName)
     if (app == null && GcmPrefs.get(context).confirmNewApps) {
         val accepted: Boolean = suspendCoroutine { continuation ->
             val i = Intent(context, AskPushPermission::class.java)
             i.putExtra(AskPushPermission.EXTRA_REQUESTED_PACKAGE, packageName)
+            i.putExtra(AskPushPermission.EXTRA_DISPLAY_PACKAGE, displayPackageName)
             i.putExtra(AskPushPermission.EXTRA_RESULT_RECEIVER, object : ResultReceiver(null) {
                 override fun onReceiveResult(resultCode: Int, resultData: Bundle?) {
                     continuation.resume(resultCode == Activity.RESULT_OK)

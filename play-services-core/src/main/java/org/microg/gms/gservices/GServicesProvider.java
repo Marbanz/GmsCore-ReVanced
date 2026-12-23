@@ -108,7 +108,7 @@ public class GServicesProvider extends ContentProvider {
         if (packageName == null) return false;
         try {
             String[] requestedPermissions = getContext().getPackageManager().getPackageInfo(packageName, PackageManager.GET_PERMISSIONS).requestedPermissions;
-            return requestedPermissions != null && Arrays.asList(requestedPermissions).contains("com.google.android.providers.gsf.permission.READ_GSERVICES");
+            return requestedPermissions != null && Arrays.asList(requestedPermissions).contains("app.revanced.android.providers.gsf.permission.READ_GSERVICES");
         } catch (PackageManager.NameNotFoundException e) {
             return false;
         }

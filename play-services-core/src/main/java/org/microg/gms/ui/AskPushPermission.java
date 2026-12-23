@@ -20,6 +20,7 @@ import org.microg.gms.gcm.GcmDatabase;
 
 public class AskPushPermission extends FragmentActivity {
     public static final String EXTRA_REQUESTED_PACKAGE = "package";
+    public static final String EXTRA_DISPLAY_PACKAGE = "display_package";
     public static final String EXTRA_RESULT_RECEIVER = "receiver";
     public static final String EXTRA_FORCE_ASK = "force";
     public static final String EXTRA_EXPLICIT = "explicit";
@@ -37,6 +38,8 @@ public class AskPushPermission extends FragmentActivity {
         database = new GcmDatabase(this);
 
         packageName = getIntent().getStringExtra(EXTRA_REQUESTED_PACKAGE);
+        String displayPackageName = getIntent().getStringExtra(EXTRA_DISPLAY_PACKAGE);
+        if (displayPackageName == null) displayPackageName = packageName;
         resultReceiver = getIntent().getParcelableExtra(EXTRA_RESULT_RECEIVER);
         boolean forceAsk = getIntent().getBooleanExtra(EXTRA_FORCE_ASK, false);
         if (packageName == null || (resultReceiver == null && !forceAsk)) {
@@ -55,7 +58,7 @@ public class AskPushPermission extends FragmentActivity {
         try {
             View view = getLayoutInflater().inflate(R.layout.ask_gcm, null);
             PackageManager pm = getPackageManager();
-            final ApplicationInfo info = pm.getApplicationInfo(packageName, 0);
+            final ApplicationInfo info = pm.getApplicationInfo(displayPackageName, 0);
             String label = pm.getApplicationLabel(info).toString();
             String raw = getString(R.string.gcm_allow_app_popup, label);
             SpannableString s = new SpannableString(raw);

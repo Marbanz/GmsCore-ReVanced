@@ -52,7 +52,7 @@ public class GmsDocumentScanningDelegateActivity extends ComponentActivity {
 
         // TODO: Also delegate to self if available
         Intent delegatedIntent = new Intent(ACTION_SCAN_DOCUMENT)
-                .setPackage(Constants.GMS_PACKAGE_NAME)
+                .setPackage(Constants.USER_MICROG_PACKAGE_NAME)
                 .putExtra(EXTRA_CALLING_APP_NAME, getApplicationLabel())
                 .putExtras(getIntent())
                 .setFlags(FLAG_GRANT_READ_URI_PERMISSION);

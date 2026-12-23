@@ -37,7 +37,9 @@ class WidgetResultIntentBuilder(private val callingPackage: String? = null) {
             ?: ByteArray(0)
         if (tokenBytes.isNotEmpty()) {
             intent.putExtra(EXTRA_INTEGRATOR_CALLBACK_DATA_TOKEN, tokenBytes)
-            if (callingPackage != Constants.GMS_PACKAGE_NAME) {
+            if (callingPackage != Constants.GMS_PACKAGE_NAME &&
+                callingPackage != Constants.USER_MICROG_PACKAGE_NAME
+            ) {
                 intent.putExtra(EXTRA_ORDER_ID, Base64.encodeToString(tokenBytes, Base64.NO_WRAP))
             }
         }

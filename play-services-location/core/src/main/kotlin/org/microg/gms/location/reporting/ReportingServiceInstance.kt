@@ -71,7 +71,8 @@ class ReportingServiceInstance(
         }
         val optInResult = settings.expectedOptInResult(
                 callerAllowed = canAccessSettings,
-                isGmsCaller = packageName == Constants.GMS_PACKAGE_NAME
+                isGmsCaller = packageName == Constants.GMS_PACKAGE_NAME ||
+                        packageName == Constants.USER_MICROG_PACKAGE_NAME
         )
         return settings.toReportingState(deviceTag, canAccessSettings, optInResult)
     }
@@ -101,7 +102,8 @@ class ReportingServiceInstance(
         if (tag != null && tag.length > 100) return OPT_IN_RESULT_TAG_TOO_LONG
         val account = request.account ?: return OPT_IN_RESULT_MISSING_ACCOUNT
         if (!isGoogleAccountOnDevice(context, account)) return OPT_IN_RESULT_INVALID_ACCOUNT
-        val isGmsCaller = packageName == Constants.GMS_PACKAGE_NAME
+        val isGmsCaller = packageName == Constants.GMS_PACKAGE_NAME ||
+                packageName == Constants.USER_MICROG_PACKAGE_NAME
         val callerAllowed = PackageUtils.callerHasGooglePackagePermission(
                 context,
                 GooglePackagePermission.REPORTING

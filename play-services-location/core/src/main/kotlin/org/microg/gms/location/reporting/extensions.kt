@@ -146,7 +146,7 @@ internal fun buildDeviceCapabilities(context: Context, fullyEnabled: Boolean): D
 
     val userManager = context.getSystemService(Context.USER_SERVICE) as? UserManager
     val restrictedProfile = userManager
-        ?.getApplicationRestrictions(Constants.GMS_PACKAGE_NAME)
+        ?.getApplicationRestrictions(Constants.USER_MICROG_PACKAGE_NAME)
         ?.getString(RESTRICTED_PROFILE_KEY) == "true"
     val powerManager = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
     val batterySaverOn = if (android.os.Build.VERSION.SDK_INT >= 21) {
@@ -216,7 +216,7 @@ internal val Account.reportingPreferenceSuffix: String
     get() = "$type:$name"
 
 internal fun notifyReportingSettingsChanged(context: Context, targetPackage: String? = null) {
-    sequenceOf(MAPS_PACKAGE_NAME, Constants.GMS_PACKAGE_NAME, targetPackage)
+    sequenceOf(MAPS_PACKAGE_NAME, Constants.GMS_PACKAGE_NAME, Constants.USER_MICROG_PACKAGE_NAME, targetPackage)
         .filterNotNull()
         .distinct()
         .forEach { packageName ->

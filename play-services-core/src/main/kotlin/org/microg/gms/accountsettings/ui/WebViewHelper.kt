@@ -32,6 +32,7 @@ import org.microg.gms.auth.AuthConstants
 import org.microg.gms.auth.AuthManager
 import org.microg.gms.auth.login.LoginActivity
 import org.microg.gms.common.Constants.GMS_PACKAGE_NAME
+import org.microg.gms.common.Constants.USER_MICROG_PACKAGE_NAME
 import org.microg.gms.common.PackageUtils
 import android.telephony.TelephonyManager
 import java.net.URLEncoder
@@ -113,7 +114,10 @@ class WebViewHelper(private val activity: MainActivity, private val webView: Web
                 if (url.startsWith("intent:")) {
                     try {
                         val intent = Intent.parseUri(url, URI_INTENT_SCHEME)
-                        if (intent.`package` == GMS_PACKAGE_NAME || PackageUtils.isGooglePackage(activity, intent.`package`)) {
+                        if (intent.`package` == GMS_PACKAGE_NAME ||
+                            intent.`package` == USER_MICROG_PACKAGE_NAME ||
+                            PackageUtils.isGooglePackage(activity, intent.`package`)
+                        ) {
                             // Only allow to start Google packages
                             activity.startActivity(intent)
                             return true
@@ -158,7 +162,7 @@ class WebViewHelper(private val activity: MainActivity, private val webView: Web
                         val intent = Intent(Intent.ACTION_VIEW, overrideUri).apply { addCategory(Intent.CATEGORY_BROWSABLE) }
                         if (callingPackage?.let { PackageUtils.isGooglePackage(activity, it) } == true) {
                             try {
-                                intent.`package` = GMS_PACKAGE_NAME
+                                intent.`package` = USER_MICROG_PACKAGE_NAME
                                 activity.startActivity(intent)
                             } catch (e: Exception) {
                                 Log.w(TAG, "Error forwarding to GMS ", e)
