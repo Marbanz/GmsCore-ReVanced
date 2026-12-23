@@ -27,6 +27,7 @@ import android.text.TextUtils;
 
 import java.util.List;
 
+import static org.microg.gms.common.Constants.GMS_PACKAGE_NAME;
 import static org.microg.gms.common.Constants.USER_MICROG_PACKAGE_NAME;
 import static org.microg.gms.gcm.GcmConstants.ACTION_SCHEDULE;
 import static org.microg.gms.gcm.GcmConstants.ACTION_TASK_READY;

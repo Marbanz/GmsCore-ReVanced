@@ -75,7 +75,7 @@ public class MultiConnectionKeeper {
     }
 
     private Boolean isSystemGoogleOrMicrogSig(PackageManager pm, String packageId) throws PackageManager.NameNotFoundException {
-        return isSystem(pm, packageId) || isGoogleOrMicrogSig(pm, packageId);
+        return USER_MICROG_PACKAGE_NAME.equals(packageId) || isSystem(pm, packageId) || isGoogleOrMicrogSig(pm, packageId);
     }
 
     private Boolean isMicrogSig(PackageManager pm, String packageId) throws PackageManager.NameNotFoundException {
@@ -113,10 +113,6 @@ public class MultiConnectionKeeper {
     }
 
     private String getTargetPackageWithoutPref() {
-        // Must be self, as we want to bind to our own services, and not to GMS or microG ones,
-        // in case system GMS is installed alongside.
-        if (true) return context.getPackageName();
-
         // Pref: gms > microG > self
         PackageManager pm = context.getPackageManager();
         try {
@@ -143,6 +139,10 @@ public class MultiConnectionKeeper {
     }
 
     private String getTargetPackage() {
+        if (USER_MICROG_PACKAGE_NAME.equals(context.getPackageName())) {
+            return context.getPackageName();
+        }
+
         SharedPreferences prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
         String target;
         if ((target = prefs.getString(PREF_TARGET, null)) != null) {

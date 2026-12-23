@@ -27,8 +27,7 @@ import java.util.Collections
 import java.util.concurrent.TimeUnit
 
 private const val TAG = "FitnessStepRecorder"
-private val LEGACY_ACTIVITY_RECOGNITION_PERMISSION =
-    "${Constants.USER_MICROG_PACKAGE_NAME}.permission.ACTIVITY_RECOGNITION"
+private val LEGACY_ACTIVITY_RECOGNITION_PERMISSION = "${Constants.USER_MICROG_PACKAGE_NAME}.permission.ACTIVITY_RECOGNITION"
 
 @Volatile
 private var stepCounterDataSource: DataSource? = null

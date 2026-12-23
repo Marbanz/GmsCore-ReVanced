@@ -137,7 +137,7 @@ public class GooglePlayServicesUtil {
      */
     public static Context getRemoteContext(Context context) {
         try {
-            return context.createPackageContext(context.getPackageName(), Context.CONTEXT_INCLUDE_CODE | Context.CONTEXT_IGNORE_SECURITY);
+            return context.createPackageContext(Constants.USER_MICROG_PACKAGE_NAME, Context.CONTEXT_INCLUDE_CODE | Context.CONTEXT_IGNORE_SECURITY);
         } catch (PackageManager.NameNotFoundException unused) {
             return null;
         }
@@ -150,7 +150,7 @@ public class GooglePlayServicesUtil {
      */
     public static Resources getRemoteResources(Context context) {
         try {
-            return context.getPackageManager().getResourcesForApplication(context.getPackageName());
+            return context.getPackageManager().getResourcesForApplication(Constants.USER_MICROG_PACKAGE_NAME);
         } catch (PackageManager.NameNotFoundException unused) {
             return null;
         }

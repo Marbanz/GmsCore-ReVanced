@@ -4,7 +4,7 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.Log
 import com.google.android.gms.common.BuildConfig
-import java.util.*
+import java.util.concurrent.ConcurrentHashMap
 
 // Slightly modified implementation from https://github.com/shadow578.
 /**
@@ -17,8 +17,8 @@ object PackageSpoofUtils {
     private const val META_SPOOF_PACKAGE_SIGNATURE =
         Constants.USER_MICROG_PACKAGE_NAME + ".SPOOFED_PACKAGE_SIGNATURE"
 
-    private val spoofedPackageNameCache = HashMap<String, String>()
-    private val spoofedPackageSignatureCache = HashMap<String, String>()
+    private val spoofedPackageNameCache = ConcurrentHashMap<String, String>()
+    private val spoofedPackageSignatureCache = ConcurrentHashMap<String, String>()
 
     /**
      * Spoof the package name of a package, if a spoofed name is set.
