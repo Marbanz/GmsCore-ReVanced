@@ -79,6 +79,8 @@ public class MultiConnectionKeeper {
     }
 
     private Boolean isMicrogSig(PackageManager pm, String packageId) throws PackageManager.NameNotFoundException {
+        if (USER_MICROG_PACKAGE_NAME.equals(packageId)) return true;
+
         List<String> signatures = Arrays.asList(MICROG_PRIMARY_KEYS);
         return signatureIsIn(pm, packageId, signatures);
     }
