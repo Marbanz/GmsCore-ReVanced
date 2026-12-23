@@ -32,7 +32,7 @@ public class ApplicationContextWrapper extends ContextWrapper {
 
     public static ApplicationContextWrapper gmsContextWithAttachedApplicationContext(Context applicationContext) {
         try {
-            Context context = applicationContext.createPackageContext(Constants.USER_MICROG_PACKAGE_NAME, CONTEXT_INCLUDE_CODE & CONTEXT_IGNORE_SECURITY);
+            Context context = applicationContext.createPackageContext(Constants.GMS_PACKAGE_NAME, CONTEXT_INCLUDE_CODE & CONTEXT_IGNORE_SECURITY);
             return new ApplicationContextWrapper(context, applicationContext);
         } catch (PackageManager.NameNotFoundException e) {
             throw new RuntimeException(e);

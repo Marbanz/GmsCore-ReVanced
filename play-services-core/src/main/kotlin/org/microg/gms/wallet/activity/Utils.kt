@@ -219,7 +219,7 @@ fun getBasicSupportedFeatures(context: Context): List<BasicDeviceFeature> {
     val features = mutableListOf<BasicDeviceFeature>()
 
     val intent = Intent("com.google.android.gms.ocr.ACTION_CARD_CAPTURE").apply {
-        setPackage(context.packageName)
+        setPackage("com.google.android.gms")
     }
     if (packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY) != null) {
         features.add(BasicDeviceFeature.CAMERA_DOCUMENT_CAPTURE)

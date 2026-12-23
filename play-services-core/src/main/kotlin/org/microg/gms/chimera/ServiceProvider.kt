@@ -16,7 +16,6 @@ import android.os.Bundle
 import android.util.Log
 import androidx.core.os.bundleOf
 import org.microg.gms.DummyService
-import org.microg.gms.common.Constants
 import org.microg.gms.common.GmsService
 import org.microg.gms.common.RemoteListenerProxy
 
@@ -80,7 +79,7 @@ class ServiceProvider : ContentProvider() {
 
     override fun getType(uri: Uri): String {
         Log.d(TAG, "getType: $uri")
-        return "vnd.android.cursor.item/${Constants.USER_MICROG_PACKAGE_NAME}.chimera"
+        return "vnd.android.cursor.item/com.google.android.gms.chimera"
     }
 
     companion object {

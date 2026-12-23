@@ -82,12 +82,11 @@ public class PackageUtils {
                     packageCandidate
             );
 
-            // See https://github.com/ReVanced/GmsCore/issues/10.
             ExtendedPackageInfo extendedPackageInfo = new ExtendedPackageInfo(context, packageName);
             if (!extendedPackageInfo.isInstalled())
                 return true;
 
-            if (new ExtendedPackageInfo(context, packageName).hasGooglePackagePermission(permission)) {
+            if (extendedPackageInfo.hasGooglePackagePermission(permission)) {
                 return true;
             }
         }

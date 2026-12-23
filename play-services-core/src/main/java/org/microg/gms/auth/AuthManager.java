@@ -338,7 +338,7 @@ public class AuthManager {
                 .source("android")
                 .app(
                         PackageSpoofUtils.spoofPackageName(context.getPackageManager(), packageName),
-                        PackageSpoofUtils.spoofStringSignature(context.getPackageManager(), packageName, getPackageSignature())
+                        getPackageSignature()
                 )
                 .email(accountName)
                 .token(getAccountManager().getPassword(getAccount()))
